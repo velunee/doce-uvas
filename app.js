@@ -75,5 +75,5 @@ if(!start){label.textContent=(armed?'已开启 · ':'')+'距离 '+year+' 年零�
 let k=Math.min(12,Math.floor((now-start)/3000));if(k===step)return;step=k
 $('hand').style.transform = `rotate(${Math.min(k+1,12)*30}deg)`
 if(k===12){done=true;lock?.release();titleEl.textContent='新年快乐';sub.textContent='愿你所爱的人，听见你心里的回声。';label.textContent='✦　十二愿已许下　✦';clock.textContent=year || 'Feliz Año Nuevo';hint.textContent='愿你有勇气奔向远方，也有自由随时改变方向。';demo.textContent='回到星空';modal('愿星光为你引路','<p>新的一年，愿你在想出发的清晨，恰好有一张去远方的车票。</p><p>愿你喜欢的人也向你走来。愿你偶尔走慢一点，依然相信自己值得被爱。</p><p>✦　Feliz Año Nuevo　✦</p>'+regionalBlessing(zone.value),true);return}
-ac.resume();ding(mode);berries.children[k].classList.add('lit');dial.classList.remove('flash');void dial.getBoundingClientRect();dial.classList.add('flash');titleEl.textContent='第 '+(k+1)+' 颗葡萄';sub.textContent='为'+(k+1)+'月许愿 · '+['启程','相遇','新生','勇气','热爱','自由','远行','欢喜','收获','从容','感恩','团圆'][k];label.textContent='默念你的愿望';clock.textContent=(k+1)+' / 12'}
+ac.resume();ding(mode);grapeNodes[k].classList.add('lit');dial.classList.remove('flash');void dial.getBoundingClientRect();dial.classList.add('flash');titleEl.textContent='第 '+(k+1)+' 颗葡萄';sub.textContent='为'+(k+1)+'月许愿 · '+['启程','相遇','新生','勇气','热爱','自由','远行','欢喜','收获','从容','感恩','团圆'][k];label.textContent='默念你的愿望';clock.textContent=(k+1)+' / 12'}
 tick();setInterval(tick,100)
