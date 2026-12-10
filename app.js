@@ -11,7 +11,15 @@ for(let r of [143,148,187,193,211])art+='<circle r="'+r+'" stroke-width=".7" opa
 for(let i=0;i<120;i++)art+='<path transform="rotate('+i*3+')" d="M0 193V'+(i%10?i%5?197:202:209)+'" opacity=".7"/>'
 'XII I II III IV V VI VII VIII IX X XI'.split(' ').forEach((n,i)=>{let a=i*Math.PI/6;art+='<g transform="rotate('+i*30+')"><path d="M0 -201L4 -211L0 -221L-4 -211Z" fill="#ffdfa0"/><path d="M-37 -138Q0 -110 37 -138" opacity=".45"/></g><text stroke="none" fill="#f8d89c" font-size="19" text-anchor="middle" x="'+167*Math.sin(a)+'" y="'+(6-167*Math.cos(a))+'">'+n+'</text>'})
 rings.innerHTML=art
-;[4,3,2,2,1].forEach((n,j)=>{for(let i=0;i<n;i++)berries.innerHTML+='<g transform="translate('+((i-(n-1)/2)*47+(j==3?-5:0))+' '+(-65+j*40)+')"><circle r="25" fill="url(#fruit)" stroke="#eef6bf"/><ellipse cx="-8" cy="-10" rx="6" ry="3" fill="#fffffa99" transform="rotate(-32)"/></g>'})
+// Reuse one small, deterministic grain tile on all twelve grapes.
+const grain = $('fruitGrain');
+for (let i = 0; i < 87; i++) {
+  const x = ((i * 137.51) % 17).toFixed(2);
+  const y = ((i * i * 13.71) % 19).toFixed(2);
+  const fill = i % 3 ? '#f4f3b7' : '#34431e';
+  grain.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${i % 3 ? .21 : .34}" fill="${fill}"/>`);
+}
+berries.innerHTML = '<g><ellipse class="fruit-skin" rx="25" ry="27" fill="url(#fruit)" stroke="#2a351b" stroke-width="1"/><ellipse class="fruit-grain" rx="24.5" ry="26.5" fill="url(#fruitGrain)" opacity=".46"/></g>'.repeat(12);
 const cityNames = {'Asia/Shanghai':'中国 · 北京时间','Europe/Madrid':'马德里 · 西班牙','Asia/Tokyo':'东京 · 日本','Europe/London':'伦敦 · 英国','America/New_York':'纽约 · 美国','UTC':'协调世界时 · UTC'}
 const zones = new Set([...Object.keys(cityNames), ...(Intl.supportedValuesOf?.('timeZone') || [])])
 // Show one Beijing-time entry across current and legacy browser timezone lists.

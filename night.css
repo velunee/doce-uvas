@@ -16,5 +16,33 @@ dialog.blessing{text-align:center}
 .blessing .row{position:relative;justify-content:center;min-height:44px;padding-inline:38px}
 .blessing .row button{position:absolute;right:0;width:36px;top:0}
 .blessing p{text-align:center;text-wrap:pretty}
-#dial{touch-action:pan-y;cursor:grab}#dial:active{cursor:grabbing}.drag-note{color:var(--muted);font-size:12px}#wishSky{position:fixed;top:11vh;left:5vw;max-width:70vw;color:#d8ba79;opacity:.65;font-size:14px;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;z-index:-1;animation:floatWish 14s linear infinite}body{isolation:isolate}#sky{z-index:-2}@keyframes floatWish{0%,100%{opacity:0}18%,80%{opacity:.65}to{transform:translate(18vw,12vh)}}#wishForm label,#wishText{display:block;margin:12px 0}#wishText{width:100%;font:16px inherit;font-size:16px;background:#13110d;color:inherit;border:1px solid var(--line);padding:10px}#wishStatus{overflow-wrap:anywhere}
+#berries{touch-action:pan-y;cursor:grab}
+#berries:active{cursor:grabbing}
+#berries:focus-visible{outline:1px solid var(--gold)}
+.fruit-skin{filter:brightness(var(--grape-light,1))}
+.lit .fruit-skin{fill:url(#gold);filter:none}
+.drag-note{color:var(--muted);font-size:12px}
+body{isolation:isolate}
+#sky{z-index:-2}
+#wishSky{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+  color:#f6d793;opacity:.30;
+  font:italic 500 clamp(17px,2.3vw,29px)/1.55 "Kaiti SC",STKaiti,KaiTi,"Noto Serif CJK SC","Songti SC",Georgia,serif;
+  letter-spacing:.16em;
+}
+#wishLine{
+  position:absolute;width:max-content;max-width:min(65vw,25em);
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  animation:floatWish 144s linear infinite;
+}
+@keyframes floatWish{
+  0%,100%{left:7%;top:13%;transform:translate(0,0)}
+  19%{left:91%;top:12%;transform:translate(-100%,0)}
+  39%{left:93%;top:84%;transform:translate(-100%,-100%)}
+  60%{left:16%;top:92%;transform:translate(0,-100%)}
+  79%{left:53%;top:44%;transform:translate(-50%,-50%)}
+}
+#wishForm label,#wishText{display:block;margin:12px 0}#wishText{width:100%;font:16px inherit;font-size:16px;background:#13110d;color:inherit;border:1px solid var(--line);padding:10px}#wishStatus{overflow-wrap:anywhere}
 dialog.blessing[open],dialog.blessing[open] .row,dialog.blessing[open] p{animation:blessIn 1.6s ease-out both}.blessing p:nth-child(1){animation-delay:.8s!important}.blessing p:nth-child(2){animation-delay:2.3s!important}.blessing p:nth-child(3){animation-delay:3.8s!important}.blessing p:nth-child(4){animation-delay:4.9s!important}@keyframes blessIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){#wishSky,dialog.blessing[open],dialog.blessing[open] *{animation:none!important}}
+
+@media(prefers-reduced-motion:reduce){#wishLine{animation:none;left:8%;top:16%}}

@@ -1,9 +1,14 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>十二愿 · Doce Uvas</title>
-<meta name="theme-color" content="#090908"><link rel="stylesheet" href="night.css?v=wishes2"><canvas id=sky></canvas>
-<div id="wishSky" aria-hidden="true"></div><header><button id="wishOpen">✧ 写下愿景</button><span class=brand>✧ 十二愿 <i>Doce Uvas</i></span><button id=guide>仪式指南 ↗</button></header>
+<meta name="theme-color" content="#090908"><link rel="stylesheet" href="night.css?v=matte1"><canvas id=sky></canvas>
+<div id="wishSky" aria-hidden="true"><span id="wishLine"></span></div><header><button id="wishOpen">✧ 写下愿景</button><span class=brand>✧ 十二愿 <i>Doce Uvas</i></span><button id=guide>仪式指南 ↗</button></header>
 <main><div class=altar><h1 id=title>十二颗葡萄</h1><p id=sub>一声钟响，一颗葡萄，一个愿望。</p>
 <svg id=dial viewBox="-230 -230 460 460"><defs>
-<radialGradient id=fruit cx=".32" cy=".24" r=".8"><stop stop-color="#ffffe3"/><stop offset=".19" stop-color="#e4f5ae"/><stop offset=".55" stop-color="#accc66"/><stop offset=".87" stop-color="#638739"/><stop offset="1" stop-color="#d3dd86"/></radialGradient>
+<radialGradient id="fruit" cx="31%" cy="24%" r="76%">
+  <stop stop-color="#ebf2aa"/><stop offset=".37" stop-color="#bbd37c"/>
+  <stop offset=".69" stop-color="#829c48"/><stop offset=".95" stop-color="#435521"/>
+  <stop offset="1" stop-color="#778c46"/>
+</radialGradient>
+<pattern id="fruitGrain" patternUnits="userSpaceOnUse" width="17" height="19"></pattern>
 <radialGradient id=gold><stop stop-color="white"/><stop offset="1" stop-color="#ffbd46"/></radialGradient>
 <radialGradient id=halo><stop stop-color="#b9ce8980"/><stop offset="1" stop-color="#bc9b4200"/></radialGradient>
 <linearGradient id=leaf x2="1" y2="1"><stop stop-color="#ecdf94"/><stop offset="1" stop-color="#59804b"/></linearGradient></defs>
@@ -13,7 +18,7 @@
   <path fill="#fbe3a1" d="M0 -142 L3 -136 L0 -130 L-3 -136 Z"/>
   <path d="M-3 -110 Q-21 -122 -14 -132 Q-12 -136 -11 -131 M3 -110 Q21 -122 14 -132 Q12 -136 11 -131" fill="none" stroke="#e6bc73" stroke-width="2"/>
 </g>
-<g transform="translate(0 -70)" stroke="#f2d58e" fill="url(#leaf)"><path d="M0 7Q-24 -37 14 -61L20 -56Q-14 -35 5 7Z"/><path d="M-5 -24Q-40 -65 -91 -39Q-71 -36 -67 -22L-76 -21Q-42 3 -5 -24M2 -27Q38 -63 83 -32L65 -29L69 -17Q40 -5 2 -27"/><path fill="none" d="M-84 -39L-6 -24M4 -27L74 -33M-6 -34C-51 -97 -80 -55 -55 -56Q-45 -61 -57 -66"/></g><g id=berries></g></svg><p class="drag-note">左右拖动葡萄，转动果串</p>
+<g transform="translate(0 -70)" stroke="#f2d58e" fill="url(#leaf)"><path d="M0 7Q-24 -37 14 -61L20 -56Q-14 -35 5 7Z"/><path d="M-5 -24Q-40 -65 -91 -39Q-71 -36 -67 -22L-76 -21Q-42 3 -5 -24M2 -27Q38 -63 83 -32L65 -29L69 -17Q40 -5 2 -27"/><path fill="none" d="M-84 -39L-6 -24M4 -27L74 -33M-6 -34C-51 -97 -80 -55 -55 -56Q-45 -61 -57 -66"/></g><g id=berries tabindex="0" role="group" aria-label="葡萄，按左右方向键旋转"></g></svg><p class="drag-note">左右拖动葡萄，可旋转一整圈</p>
 </div><section class=panel><div class=panelHead><h2>跨年仪式</h2><span aria-hidden=true>✦</span></div>
 <div id=controls><div class=fields><label class=field><span>跨年时区</span><select id=zone aria-label="选择跨年时区"><option value="" selected disabled>请选择时区</option></select></label>
 <div class=field><span>仪式钟声</span><button id=sound>广场钟声 ﹀</button></div></div></div>
@@ -21,4 +26,4 @@
 <button class=primary id=arm disabled>开启零点仪式</button><button id=demo>▷　预演仪式</button>
 <p id=hint>开启后请保持页面在前台、屏幕常亮并打开音量</p></section></main>
 <dialog id="wishDialog"><h2>新年愿景</h2><form id="wishForm"><label for="wishText">写给新一年的自己</label><textarea id="wishText" maxlength="120" required rows="3"></textarea><label><input type="checkbox" id="sharedWish"> 让所有访客在星空中看见这句话</label><p>私人愿景可凭专属链接跨设备找回。请妥善保存链接。</p><button class="primary">保存愿景</button></form><p id="wishStatus" role="status"></p><button id="copyWish" hidden>复制专属链接</button><button id="wishClose">关闭</button></dialog><dialog id=box><div class=row><h2 id=head></h2><button onclick="box.close()" aria-label="关闭">✕</button></div><div id=content></div></dialog>
-<script src="languages.js"></script><script src="app.js?v=wishes2"></script><script src="wishes.js"></script></html>
+<script src="languages.js"></script><script src="app.js?v=matte1"></script><script src="wishes.js?v=matte1"></script></html>

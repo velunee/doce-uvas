@@ -1,27 +1,61 @@
 const grapeNodes = Array.from(berries.children);
-const fruitPoints = [];
-for (const [level,count] of [5,4,2,1].entries()) {
-  for(let i=0;i<count;i++){
-    const a=i*Math.PI*2/count + level*.75;
-    const radius=[62,50,24,0][level];
-    fruitPoints.push([Math.cos(a)*radius,-65+level*44,Math.sin(a)*radius]);
+const fullTurn = 2 * Math.PI;
+const fruitPoints = [
+  { count: 5, radius: 36, height: -55, offset: 0 },
+  { count: 4, radius: 31, height: -23, offset: .66 },
+  { count: 2, radius: 17, height: 10, offset: 1 },
+  { count: 1, radius: 0, height: 43, offset: 0 }
+].flatMap(({count, radius, height, offset}) =>
+  Array.from({length: count}, (_, i) => ({
+    radius, height, azimuth: offset + i * fullTurn / count
+  }))
+);
+
+let angle = .35;
+function drawFruit() {
+  const projected = fruitPoints.map(({radius, height, azimuth}, i) => {
+    const bearing = azimuth + angle;
+    const depth = radius * Math.sin(bearing);
+    const scale = 250 / (250 - depth);
+    const x = radius * Math.cos(bearing) * scale;
+    const y = (height + depth * .20) * scale;
+    grapeNodes[i].setAttribute('transform', `translate(${x} ${y}) scale(${scale})`);
+    grapeNodes[i].style.setProperty('--grape-light', (.91 + depth / 380).toFixed(3));
+    return {node: grapeNodes[i], depth, height};
+  });
+  const order = projected.sort((a, b) => (a.depth - b.depth) || (a.height - b.height));
+  if (order.some(({node}, i) => berries.children[i] !== node)) {
+    berries.append(...order.map(({node}) => node));
   }
 }
-let angle=.35;
-function drawFruit(){
-  const projected=fruitPoints.map(([x,y,z],i)=>{
-    const depth=x*Math.sin(angle)+z*Math.cos(angle);
-    const scale=365/(365-depth);
-    grapeNodes[i].setAttribute('transform','translate('+((x*Math.cos(angle)-z*Math.sin(angle))*scale)+' '+(y*scale)+') scale('+scale+')');
-    return {node:grapeNodes[i],depth};
-  });
-  projected.sort((a,b)=>a.depth-b.depth).forEach(({node})=>berries.append(node));
-}
 drawFruit();
-let pointer=null,lastX=0;
-dial.onpointerdown=e=>{if(pointer!==null)return;pointer=e.pointerId;lastX=e.clientX;dial.setPointerCapture(pointer)};
-dial.onpointermove=e=>{if(e.pointerId!==pointer)return;angle+=(e.clientX-lastX)*.014;lastX=e.clientX;drawFruit()};
-dial.onlostpointercapture=()=>{pointer=null};
+
+let pointer = null, lastX = 0, pendingFrame = 0;
+function rotateFruit(delta) {
+  angle = (angle + delta) % fullTurn;
+  if (pendingFrame) return;
+  pendingFrame = requestAnimationFrame(() => {
+    pendingFrame = 0;
+    drawFruit();
+  });
+}
+berries.onpointerdown = event => {
+  if (pointer !== null || event.button !== 0) return;
+  pointer = event.pointerId;
+  lastX = event.clientX;
+  berries.setPointerCapture(pointer);
+};
+berries.onpointermove = event => {
+  if (event.pointerId !== pointer) return;
+  rotateFruit((event.clientX - lastX) * fullTurn / Math.max(120, dial.getBoundingClientRect().width * .75));
+  lastX = event.clientX;
+};
+berries.onlostpointercapture = () => { pointer = null; };
+berries.onkeydown = event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  rotateFruit(event.key === 'ArrowRight' ? .26 : -.26);
+};
 const service='https://doce-uvas-oni27.woodsymole28.chatgpt.site';
 const api=service+'/api/wishes';
 const validKey=/^[0-9a-f-]{36}$/;
@@ -29,7 +63,7 @@ let secret=location.hash.slice(1);
 try{if(!validKey.test(secret))secret=localStorage.getItem('wishKey')||''}catch{}
 if(!validKey.test(secret))secret=crypto.randomUUID();
 let saved='',others=[],cursor=0;
-function drift(){const lines=[saved,...others].filter(Boolean);wishSky.textContent=lines.length?lines[cursor++%lines.length]:''}
+function drift(){const lines=[saved,...others].filter(Boolean);wishLine.textContent=lines.length?lines[cursor++%lines.length]:''}
 async function requestWish(method,body){
   const response=await fetch(api,{method,headers:{Authorization:'Bearer '+secret},body});
   if(!response.ok)throw Error();return response.json();
@@ -49,4 +83,4 @@ wishForm.onsubmit=async e=>{
   }catch{wishStatus.textContent='暂未保存，请稍后重试。'}finally{button.disabled=false}
 };
 copyWish.onclick=async()=>{const url=new URL(location.href);url.hash=secret;try{await navigator.clipboard.writeText(url.href);wishStatus.textContent='专属链接已复制。'}catch{wishStatus.textContent=url.href}};
-setInterval(drift,14000);
+setInterval(drift, 24000);
